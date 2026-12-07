@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Last Lamp — a point &amp; click tale</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="frame">
+  <header id="topbar">
+    <div id="game-title">The Lighthouse Keeper's Last Lamp</div>
+    <div id="objective" role="status">Objective: light the lamp before the fleet reaches the rocks.</div>
+    <div id="top-buttons">
+      <button id="btn-look" type="button" title="Toggle look mode (Q)">Look</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound: on</button>
+      <button id="btn-restart" type="button" title="Restart the tale">Restart</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene" width="1280" height="720" aria-label="Painted lighthouse cottage interior. Click a glowing hotspot to walk there and use it."></canvas>
+    <div id="hover-label" hidden></div>
+
+    <div id="title-card" hidden>
+      <h1>The Lighthouse Keeper's<br>Last Lamp</h1>
+      <p class="subtitle">A storm. A dark lamp. One keeper awake.</p>
+      <p class="howto">Click a hotspot to walk to it and use it. Right-click (or Look mode) examines.<br>
+      Take what the room offers, mind what the logbook says, and ask Bram — he remembers everything.</p>
+      <button id="btn-start" type="button">Begin the night watch</button>
+      <p class="keys">Keyboard: A/D or arrows walk · E use · Q look · 1/2 choose item · M sound</p>
+    </div>
+
+    <div id="end-card" hidden>
+      <h1>The lamp burns again</h1>
+      <p id="end-text">Mara throws the door wide. Out on the black water, three lanterns turn — slow, relieved — toward home.</p>
+      <p id="end-stats"></p>
+      <button id="btn-again" type="button">Keep the watch again</button>
+    </div>
+  </div>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="speaker">Mara</div>
+    <div id="line">The storm took the light an hour ago. The fleet comes home through the rocks at midnight.</div>
+  </section>
+
+  <section id="inventory" aria-label="Inventory">
+    <span id="inventory-label">Mara carries:</span>
+    <div id="slots"></div>
+    <span id="inventory-hint">Click an item to hold it, then click where to use it.</span>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

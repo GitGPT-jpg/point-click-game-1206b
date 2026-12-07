@@ -1,0 +1,199 @@
+/* The Lighthouse Keeper's Last Lamp — page chrome around the painted scene.
+   Layout: top bar, canvas stage, dialogue strip, inventory strip.
+   Everything is local: system fonts only, no network requests. */
+
+:root {
+  --ink: #f4ead2;
+  --ink-dim: #c9b995;
+  --panel: #1d2733;
+  --panel-edge: #3d5a73;
+  --accent: #ffc95e;
+  --accent-soft: #ffe3a1;
+  --deep: #0c1219;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 700px at 50% 0%, #1a2836 0%, var(--deep) 70%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#frame {
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  padding: 10px 12px 14px;
+}
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px 10px 0 0;
+}
+
+#game-title {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+#objective {
+  flex: 1;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-dim);
+}
+
+#top-buttons { display: flex; gap: 8px; }
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #2a3c4f;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+button:hover { background: #35506a; border-color: var(--accent); }
+button.active { background: #6b5320; border-color: var(--accent); color: var(--accent-soft); }
+
+#stage {
+  position: relative;
+  border: 1px solid var(--panel-edge);
+  border-top: none;
+  background: #0a0f16;
+  line-height: 0;
+}
+
+#scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: default;
+}
+
+#scene.hotspot-hover { cursor: pointer; }
+
+#hover-label {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  padding: 6px 12px;
+  font-size: 17px;
+  line-height: 1.2;
+  color: #1c1503;
+  background: var(--accent);
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+}
+
+#title-card, #end-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(8, 13, 20, 0.62);
+  line-height: 1.45;
+  padding: 24px;
+  z-index: 6;
+}
+
+#title-card[hidden], #end-card[hidden] { display: none; }
+
+#title-card h1, #end-card h1 {
+  margin: 0 0 8px;
+  font-size: 52px;
+  color: var(--accent-soft);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+}
+
+.subtitle { font-size: 21px; font-style: italic; color: var(--ink); margin: 4px 0 14px; }
+.howto { font-size: 17px; color: var(--ink-dim); max-width: 640px; }
+.keys { font-size: 14px; color: #93a7ba; margin-top: 14px; }
+
+#btn-start, #btn-again {
+  font-size: 20px;
+  padding: 12px 26px;
+  margin-top: 12px;
+  background: #6b5320;
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
+#btn-start:hover, #btn-again:hover { background: #85682a; }
+
+#end-text { font-size: 19px; max-width: 620px; color: var(--ink); }
+#end-stats { font-size: 16px; color: var(--accent-soft); }
+
+#dialogue {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  min-height: 86px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-top: none;
+}
+
+#speaker {
+  flex: 0 0 92px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+#line { font-size: 21px; line-height: 1.4; }
+
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: #141e29;
+  border: 1px solid var(--panel-edge);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+#inventory-label { font-size: 17px; color: var(--ink-dim); white-space: nowrap; }
+#inventory-hint { font-size: 14px; font-style: italic; color: #93a7ba; }
+
+#slots { display: flex; gap: 10px; }
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 168px;
+  padding: 8px 12px;
+  background: #223243;
+  border: 2px solid var(--panel-edge);
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.slot .icon { font-size: 26px; line-height: 1; }
+.slot .name { font-size: 17px; color: var(--ink); }
+.slot.selected { border-color: var(--accent); background: #3a3120; box-shadow: 0 0 0 2px rgba(255, 201, 94, 0.35); }
+.slot.empty { cursor: default; opacity: 0.45; }
+.slot.empty .name { color: var(--ink-dim); font-style: italic; }

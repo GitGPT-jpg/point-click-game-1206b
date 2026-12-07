@@ -1,8 +1,8 @@
 # The Lighthouse Keeper's Last Lamp
 
-![make.fun competition](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)
-![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/GitGPT-jpg/point-click-game-1206b/rank.svg)
-![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/GitGPT-jpg/point-click-game-1206b/reward.svg)
+[![make.fun competition](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/GitGPT-jpg/point-click-game-1206b/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/GitGPT-jpg/point-click-game-1206b/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 
 A complete, original point-and-click tale for the
 [make.fun best point and click game bounty](https://make.fun/c/best-point-and-click-game-20261206-2000).
